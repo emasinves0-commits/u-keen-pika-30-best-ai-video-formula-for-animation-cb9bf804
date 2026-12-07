@@ -9,15 +9,15 @@ import { chmodSync, mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const sheetStep =
-  "1 SHEET: ComfyUI seed 77031, Milo front/side/back; palette #E8912D/#2E9E5B/#3A6EA5 = milo_ref.png.";
+  "1 SHEET: ComfyUI seed 77031, Milo front/side/back, 3 expressions, scarf close-up; palette #E8912D/#2E9E5B/#3A6EA5=milo_ref.png.";
 const templateStep =
-  "2 TEMPLATE (swap [] only): 'Milo, small orange tabby, big green eyes, blue knitted scarf, [ACTION], [LIGHT], Pixar-style 3D, soft warm light, 9:16' neg: morph, limbs, recolour. IPAdapter .85 on ref, CFG 6.5, seed 77031; reject drift first. AnimateDiff 5s motion .9, push-in, 1080x1920 24fps; last frame N = first frame N+1.";
+  "2 TEMPLATE (swap []): 'Milo, small orange tabby, big green eyes, blue knitted scarf, [ACTION], [LIGHT], Pixar-style 3D, 9:16' neg: morph, limbs, eye/scarf change. IPAdapter .85, CFG 6.5, seed 77031; reject drift first. AnimateDiff 5s .9 push-in, 1080x1920 24fps, one LUT; last frame N=first N+1.";
 const soundStep =
-  "3 SOUND (once): ElevenLabs milo-warm-01 (stab .7 sim .85), same meow duck -12dB; rain bed -18dB, never restarts; Suno piano C 72bpm: S1 bars1-4, S2 +chime bar5, S3 full; -14 LUFS.";
+  "3 SOUND: ElevenLabs milo-warm-01 (stab .7 sim .85), same meow duck -12dB; rain bed -18dB never restarts; Suno piano seed9 C72bpm: S1 bars1-4, S2 +chime bar5, S3 full. Resolve: one bed, 12f fades, -14 LUFS.";
 const sceneStep =
-  "4 SCENES (only ACTION+LIGHT change): S1 walks alone, gentle rain, unlit lantern, 6500K. S2 same framing, lantern ignites gold, rain=sparkles, 3200K. S3 shares light, friends = sheet silhouettes, one umbrella, 3800K.";
+  "4 SCENES (ACTION+LIGHT only): S1 alone, rain, unlit lantern, 6500K. S2 same framing, lantern gold, rain=sparkles, 3200K. S3 shares light, friends=sheet silhouettes, one umbrella, 3800K.";
 const qcStep =
-  "5 QC: ledger seed/ref/voice/BPM/LUT copied per scene; check 3 frames vs sheet (eye hex, scarf). Drift: change ONE variable (motion -.1); regen from sheet only.";
+  "5 QC: ledger seed/ref/voice/BPM/LUT per scene; check 3 frames vs sheet (eye hex,scarf). Drift: ONE variable (motion -.1); regen from sheet, never a drifted frame.";
 
 const formulaText = [
   "LOCK MILO, SHOOT.",
